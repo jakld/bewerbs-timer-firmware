@@ -18,6 +18,7 @@ Designed to be used with [BewerbsTimer App](https://github.com/jakld/bewerbs-tim
 |---|---|
 | GPIO 27 | Push button to GND (start / stop / long press = reset) |
 | EN | On/off toggle switch to GND (hardware, no firmware involved) |
+| GPIO 35 | LiPo voltage via the board's 1:2 divider (on-board, no wiring); the app asks for it every 30 s (`getBattery` → `battery` in mV) |
 
 **On/off switch:** between EN and GND. Closed = off: EN low disables the board's 3.3 V regulator, so the
 ESP32 is completely unpowered; open = on (EN has a pull-up on the board). The LiPo charger is not behind that

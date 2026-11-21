@@ -7,6 +7,8 @@
 
 // ============================ Config ============================
 #define BUTTON_PIN 27
+// LiPo voltage: the Feather ESP32 V2 routes VBAT through a 1:2 divider to GPIO 35.
+#define BATT_PIN BATT_MONITOR
 
 static const char* AP_SSID = "BewerbsTimer";
 // WPA2-PSK. Must stay >= 8 chars: a shorter passphrase makes softAP() FAIL
@@ -42,7 +44,7 @@ int64_t armDeadline = 0;
 // ============================ Command queue =====================
 // Phone commands arrive on the async task; we hand them to loop() so that
 // exactly one task ever mutates timer state. (ping/pong is answered inline.)
-enum CmdKind { CMD_START, CMD_STOP, CMD_RESET, CMD_SET_PREROLL, CMD_GET_STATE, CMD_ARMING, CMD_ARM_CANCEL };
+enum CmdKind { CMD_START, CMD_STOP, CMD_RESET, CMD_SET_PREROLL, CMD_GET_STATE, CMD_ARMING, CMD_ARM_CANCEL, CMD_GET_BATTERY };
 struct Cmd {
   CmdKind  kind;
   uint32_t clientId;   // ws client that sent it (0 = physical button / none)
@@ -212,6 +214,20 @@ static void doArm() {
 // A phone announced it began playing the start signal (phone-initiated preroll).
 // Enter/refresh ARMING so the physical button can cancel it and the deadline
 // backstop applies.
+// Battery voltage in mV, averaged over a few samples (the ADC is noisy). The app
+// turns it into a percentage. On USB power without a battery this reads ~4.2 V.
+static uint32_t batteryMillivolts() {
+  uint32_t sum = 0;
+  for (int i = 0; i < 16; i++) sum += analogReadMilliVolts(BATT_PIN);
+  return sum / 16 * 2;                       // undo the 1:2 divider
+}
+
+static void doBattery(uint32_t clientId, int64_t reqId) {
+  JsonDocument doc; doc["type"] = "battery"; doc["mv"] = batteryMillivolts();
+  if (reqId >= 0) doc["reqId"] = reqId;
+  sendToClient(clientId, doc);
+}
+
 static void doPhoneArming() {
   bool ok = false;
   portENTER_CRITICAL(&stateMux);
@@ -275,6 +291,7 @@ void onWsEvent(AsyncWebSocket* s, AsyncWebSocketClient* client,
       else if (strcmp(cmd, "getState")   == 0) c.kind = CMD_GET_STATE;
       else if (strcmp(cmd, "arming")     == 0) c.kind = CMD_ARMING;
       else if (strcmp(cmd, "armCancel")  == 0) c.kind = CMD_ARM_CANCEL;
+      else if (strcmp(cmd, "getBattery") == 0) c.kind = CMD_GET_BATTERY;
       else return;
 
       c.clientId = client->id();
@@ -331,6 +348,7 @@ void loop() {
       }
       case CMD_ARMING:      doPhoneArming();                       break;
       case CMD_ARM_CANCEL:  doArmCancel();                         break;
+      case CMD_GET_BATTERY: doBattery(c.clientId, c.reqId);        break;
     }
   }
 

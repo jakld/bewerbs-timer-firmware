@@ -150,5 +150,6 @@
   <text x="40" y="606" class="ts">• Der Taster schaltet gegen GND; der Pull-up ist im ESP32 (INPUT_PULLUP), kein externer Widerstand nötig.</text>
   <text x="40" y="628" class="ts">• EN hat auf dem Board einen Pull-up: Schalter offen = ESP32 läuft. Keine Firmware nötig für Ein/Aus.</text>
   <text x="40" y="650" class="ts">• Der Laderegler hängt nicht am 3,3-V-Regler: per USB wird der Akku auch im ausgeschalteten Zustand geladen.</text>
+  <text x="40" y="694" class="ts">• GPIO 35 misst die Akkuspannung (Spannungsteiler auf dem Board); die App fragt sie alle 30 s ab.</text>
   <text x="40" y="672" class="ts">• Beim Einschalten startet der ESP32 neu; ein laufender Durchgang geht beim Ausschalten verloren.</text>
 </svg>
