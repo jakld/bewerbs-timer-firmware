@@ -15,7 +15,7 @@ static const char* AP_PASS = "bewerbstimer";
 
 // All time math is in microseconds. 1/100 s target = 10'000 us.
 static const int64_t DEBOUNCE_US  = 50000;     // 50 ms  contact debounce
-static const int64_t LONGPRESS_US = 1500000;   // 1.5 s  long press -> reset display
+static const int64_t LONGPRESS_US = 1500000;   // 1.5 s  long press -> reset display (never while running)
 static const int64_t ARM_TIMEOUT_US = 25000000; // 25 s: must outlast the app's 18 s force-start
 
 // ============================ Server ============================
@@ -72,7 +72,7 @@ enum BtnPhase { WAIT_PRESS, DEBOUNCE_PRESS, HELD };
 BtnPhase btnPhase = WAIT_PRESS;
 int64_t  pressTs = 0;          // accepted press instant (from ISR) -> used as event timestamp
 int64_t  debounceStart = 0;
-bool     resetFired = false;
+bool     pressHandled = false; // this press already acted (stop or long-press reset); ignore the rest of it
 
 // ============================ Helpers ===========================
 static inline int64_t nowUs() { return esp_timer_get_time(); }
@@ -355,7 +355,7 @@ void loop() {
       if (haveEdge && down) {                 // first falling edge of a new press
         pressTs       = capTs;                // <-- accurate, ISR-captured instant
         debounceStart = now;
-        resetFired    = false;
+        pressHandled  = false;
         btnPhase      = DEBOUNCE_PRESS;
       }
       break;
@@ -365,22 +365,30 @@ void loop() {
         btnPhase = WAIT_PRESS;
       } else if (now - debounceStart >= DEBOUNCE_US) {
         btnPhase = HELD;                      // confirmed genuine press
+        // While running, a press is always the stop — acted on right away, at the
+        // true press instant (finish line), however long the button is then held.
+        // The rest of this press (long-press reset, release) is ignored.
+        if (currentState() == RUNNING) {
+          doStop(pressTs, 0, -1);
+          pressHandled = true;
+        }
       }
       break;
 
     case HELD:
       if (down) {
-        if (!resetFired && (now - pressTs) >= LONGPRESS_US) {
+        if (!pressHandled && (now - pressTs) >= LONGPRESS_US) {
           doReset(-1);                        // long press -> reset display (instant feedback)
-          resetFired = true;
+          pressHandled = true;
         }
       } else {                                // released
-        if (!resetFired) {                    // genuine short press
+        if (!pressHandled) {                  // genuine short press
           TimerState s; bool hr;
           portENTER_CRITICAL(&stateMux); s = timerState; hr = hasResult; portEXIT_CRITICAL(&stateMux);
           switch (s) {
             case RUNNING:
-              doStop(pressTs, 0, -1);         // stop at the true press instant (finish line)
+              // Not running when the press began (that case stopped at the press) —
+              // a phone started the run while the button was held: not a stop.
               break;
             case ARMING:
               doArmCancel();                  // press during the start signal aborts it
