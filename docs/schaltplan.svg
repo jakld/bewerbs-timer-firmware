@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" width="1000" height="720" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+  <title>BewerbsTimer – Schaltplan</title>
+  <style>
+    .wire { stroke: #111; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .thin { stroke: #111; stroke-width: 1.6; fill: none; }
+    .alt  { stroke: #8a8a8a; stroke-width: 2; fill: none; stroke-dasharray: 7 5; }
+    .board { fill: #f4f7fb; stroke: #1f3b63; stroke-width: 2.5; }
+    .sub  { fill: #ffffff; stroke: #1f3b63; stroke-width: 1.6; }
+    .pin  { fill: #1f3b63; }
+    .t    { font-size: 15px; fill: #111; }
+    .ts   { font-size: 12.5px; fill: #333; }
+    .tb   { font-size: 15px; font-weight: bold; fill: #111; }
+    .tpin { font-size: 13px; font-weight: bold; fill: #1f3b63; }
+    .talt { font-size: 12.5px; fill: #777; }
+    .red  { fill: #cf4025; }
+  </style>
+  <rect width="1000" height="720" fill="#ffffff"/>
+
+  <text x="24" y="36" font-size="22" font-weight="bold" fill="#111">BewerbsTimer – Schaltplan</text>
+  <text x="24" y="58" class="ts">Adafruit Feather ESP32 V2 · Firmware: bewerbs-timer-firmware</text>
+
+  <!-- ================= Board ================= -->
+  <rect x="330" y="90" width="300" height="470" rx="14" class="board"/>
+  <text x="480" y="116" text-anchor="middle" class="tb">Adafruit Feather ESP32 V2</text>
+
+  <!-- on-board: charger, regulator -->
+  <rect x="352" y="140" width="150" height="52" rx="6" class="sub"/>
+  <text x="427" y="162" text-anchor="middle" class="ts">Laderegler (LiPo)</text>
+  <text x="427" y="179" text-anchor="middle" class="ts">auf dem Board</text>
+  <rect x="352" y="214" width="150" height="40" rx="6" class="sub"/>
+  <text x="427" y="239" text-anchor="middle" class="ts">3,3-V-Regler</text>
+
+  <!-- ESP32 chip -->
+  <rect x="352" y="300" width="150" height="150" rx="8" class="sub"/>
+  <text x="427" y="334" text-anchor="middle" class="tb">ESP32</text>
+  <text x="427" y="356" text-anchor="middle" class="ts">WLAN-Access-Point</text>
+  <text x="427" y="373" text-anchor="middle" class="ts">„BewerbsTimer“</text>
+  <text x="427" y="395" text-anchor="middle" class="ts">192.168.4.1</text>
+  <text x="427" y="412" text-anchor="middle" class="ts">WebSocket /ws</text>
+
+  <!-- internal wiring between blocks -->
+  <path class="thin" d="M427 192 V214"/>
+  <path class="thin" d="M427 254 V300"/>
+
+  <!-- 3V3 rail and internal pull-ups -->
+  <path class="thin" d="M502 234 H560"/>
+  <text x="622" y="226" class="ts" text-anchor="end">3V3 · Pull-up</text>
+  <!-- pull-up GPIO27 -->
+  <path class="thin" d="M560 234 V262"/>
+  <rect x="553" y="262" width="14" height="34" class="sub"/>
+  <path class="thin" d="M560 296 V330 H630"/>
+  <circle cx="560" cy="330" r="3.5" fill="#111"/>
+    <!-- chip to the GPIO nodes -->
+  <path class="thin" d="M502 330 H560"/>
+  <!-- chip GND to GND pin -->
+  <path class="thin" d="M427 450 V510 H630"/>
+
+  <!-- ================= Board pins ================= -->
+  <!-- right side -->
+  <rect x="624" y="322" width="14" height="16" rx="2" class="pin"/>
+  <text x="644" y="318" class="tpin">GPIO 27</text>
+  <rect x="624" y="502" width="14" height="16" rx="2" class="pin"/>
+  <text x="644" y="498" class="tpin">GND</text>
+  <!-- left side -->
+  <rect x="322" y="158" width="14" height="16" rx="2" class="pin"/>
+  <text x="314" y="154" class="tpin" text-anchor="end">USB-C</text>
+  <rect x="322" y="254" width="14" height="16" rx="2" class="pin"/>
+  <text x="314" y="248" class="tpin" text-anchor="end">BAT (JST)</text>
+  <rect x="322" y="226" width="14" height="16" rx="2" class="pin"/>
+  <text x="314" y="222" class="tpin" text-anchor="end">EN</text>
+  <path class="thin" d="M336 234 H352"/>
+  <path class="thin" d="M336 166 H352"/>
+  <path class="thin" d="M336 262 H342 V180 H352"/>
+
+  <!-- ================= Left: power ================= -->
+  <!-- USB-C connector -->
+  <rect x="150" y="150" width="70" height="32" rx="12" fill="#fff" stroke="#111" stroke-width="2"/>
+  <rect x="166" y="160" width="38" height="12" rx="5" fill="#111"/>
+  <path class="wire" d="M220 166 H322"/>
+  <text x="140" y="162" text-anchor="end" class="ts">USB-C 5 V</text>
+  <text x="140" y="178" text-anchor="end" class="ts">Laden / Progr.</text>
+
+  <!-- LiPo battery -->
+  <path class="wire" d="M322 262 H250"/>
+  <path class="wire" d="M250 262 V286"/>
+  <path class="wire" d="M226 286 H274"/>
+  <path class="wire" d="M238 296 H262" stroke-width="4"/>
+  <path class="wire" d="M226 306 H274"/>
+  <path class="wire" d="M238 316 H262" stroke-width="4"/>
+  <path class="wire" d="M250 316 V336 H300 V298 H322"/>
+  <text x="214" y="290" class="t" text-anchor="end">+</text>
+  <text x="214" y="320" class="t" text-anchor="end">−</text>
+  <text x="196" y="352" text-anchor="middle" class="ts">LiPo-Akku 3,7 V</text>
+  <text x="196" y="368" text-anchor="middle" class="ts">(JST-PH)</text>
+  <rect x="322" y="290" width="14" height="16" rx="2" class="pin"/>
+  <path class="thin" d="M336 298 H344 V470 H427"/>
+
+  <!-- S2 toggle switch (SPST) EN–GND: closed = regulator off -->
+  <path class="wire" d="M322 234 H222"/>
+  <circle cx="218" cy="234" r="4" fill="#fff" stroke="#111" stroke-width="2"/>
+  <path class="wire" d="M215 232 L160 212"/>
+  <circle cx="156" cy="234" r="4" fill="#fff" stroke="#111" stroke-width="2"/>
+  <path class="wire" d="M152 234 H110 V262"/>
+  <path class="wire" d="M96 262 H124 M101 269 H119 M106 276 H114"/>
+  <text x="187" y="204" text-anchor="middle" class="tb">S2 Kippschalter</text>
+  <text x="40" y="404" class="tb">S2 Ein/Aus (an EN):</text>
+  <text x="40" y="422" class="ts">zu = AUS: EN an GND, 3,3-V-Regler aus,</text>
+  <text x="40" y="438" class="ts">ESP32 komplett stromlos</text>
+  <text x="40" y="456" class="ts">offen = EIN</text>
+
+  <!-- ================= Right: switches ================= -->
+  <!-- GND bus -->
+  <path class="wire" d="M638 510 H900 V330"/>
+  <path class="wire" d="M900 510 V540"/>
+  <path class="wire" d="M876 540 H924 M884 549 H916 M892 558 H908"/>
+  <text x="900" y="580" text-anchor="middle" class="ts">GND</text>
+
+  <!-- S1 push button (normally open) on GPIO 27 -->
+  <path class="wire" d="M638 330 H760"/>
+  <circle cx="760" cy="330" r="4" fill="#fff" stroke="#111" stroke-width="2"/>
+  <circle cx="830" cy="330" r="4" fill="#fff" stroke="#111" stroke-width="2"/>
+  <path class="wire" d="M752 312 H838"/>
+  <path class="wire" d="M795 312 V292 M783 292 H807"/>
+  <path class="wire" d="M834 330 H900"/>
+  <text x="795" y="276" text-anchor="middle" class="tb">S1 Taster</text>
+  <text x="795" y="356" text-anchor="middle" class="ts">kurz: Start / Stopp</text>
+  <text x="795" y="372" text-anchor="middle" class="ts">lang (1,5 s): Reset</text>
+  <text x="795" y="388" text-anchor="middle" class="ts">(läuft der Timer: immer Stopp)</text>
+
+  <circle cx="900" cy="510" r="3.5" fill="#111"/>
+
+  <!-- ================= Wi-Fi link to the app ================= -->
+  <path class="thin" d="M612 160 C640 150 670 140 700 134" stroke-dasharray="4 5"/>
+  <text x="590" y="196" text-anchor="middle" class="ts">WLAN</text>
+  <g transform="translate(590 168)" fill="none" stroke="#1f3b63" stroke-width="2" stroke-linecap="round">
+    <path d="M-14 -2 A20 20 0 0 1 14 -2"/>
+    <path d="M-8 4 A11 11 0 0 1 8 4"/>
+    <circle cx="0" cy="10" r="2" fill="#1f3b63"/>
+  </g>
+  <rect x="704" y="86" width="56" height="96" rx="9" fill="#fff" stroke="#111" stroke-width="2"/>
+  <rect x="711" y="98" width="42" height="68" rx="3" fill="#f4f7fb" stroke="#999" stroke-width="1"/>
+  <rect x="717" y="104" width="30" height="10" class="red"/>
+  <text x="732" y="140" text-anchor="middle" font-size="11" font-weight="bold" fill="#111">0:42.17</text>
+  <text x="776" y="112" class="tb">App (Handy / Laptop)</text>
+  <text x="776" y="132" class="ts">WLAN „BewerbsTimer“</text>
+  <text x="776" y="148" class="ts">ws://192.168.4.1/ws</text>
+
+  <!-- ================= Notes ================= -->
+  <text x="40" y="606" class="ts">• Der Taster schaltet gegen GND; der Pull-up ist im ESP32 (INPUT_PULLUP), kein externer Widerstand nötig.</text>
+  <text x="40" y="628" class="ts">• EN hat auf dem Board einen Pull-up: Schalter offen = ESP32 läuft. Keine Firmware nötig für Ein/Aus.</text>
+  <text x="40" y="650" class="ts">• Der Laderegler hängt nicht am 3,3-V-Regler: per USB wird der Akku auch im ausgeschalteten Zustand geladen.</text>
+  <text x="40" y="672" class="ts">• Beim Einschalten startet der ESP32 neu; ein laufender Durchgang geht beim Ausschalten verloren.</text>
+</svg>

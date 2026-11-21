@@ -10,6 +10,23 @@ Designed to be used with [BewerbsTimer App](https://github.com/jakld/bewerbs-tim
 - Framework: Arduino
 - Build system: PlatformIO
 
+## Wiring
+
+![Schaltplan](docs/schaltplan.svg)
+
+| Pin | Connected to |
+|---|---|
+| GPIO 27 | Push button to GND (start / stop / long press = reset) |
+| EN | On/off toggle switch to GND (hardware, no firmware involved) |
+
+**On/off switch:** between EN and GND. Closed = off: EN low disables the board's 3.3 V regulator, so the
+ESP32 is completely unpowered; open = on (EN has a pull-up on the board). The LiPo charger is not behind that
+regulator, so the battery still charges over USB while switched off. Switching on boots the ESP32 fresh (a run
+in progress is lost).
+
+**Push button while the timer runs:** every press is the stop, timestamped at the first contact, however
+long it is held; a long press there does not reset.
+
 ## Build
 
 Install PlatformIO, then run:
