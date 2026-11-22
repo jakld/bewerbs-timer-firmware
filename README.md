@@ -2,7 +2,7 @@
 
 ESP32 firmware for a simple timing system used for Feuerwehr Bewerb trainings.
 
-Designed to be used with [BewerbsTimer App](https://github.com/jakld/bewerbs-timer-app).
+Designed to be used with [BewerbsTimer](https://github.com/jakld/bewerbs-timer-kmp).
 
 ## Project
 

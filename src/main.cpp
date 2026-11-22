@@ -16,7 +16,7 @@ static const char* AP_SSID = "BewerbsTimer";
 static const char* AP_PASS = "bewerbstimer";
 
 // All time math is in microseconds. 1/100 s target = 10'000 us.
-static const int64_t DEBOUNCE_US  = 50000;     // 50 ms  contact debounce
+static const int64_t DEBOUNCE_US  = 10000;     // 50 ms  contact debounce
 static const int64_t LONGPRESS_US = 1500000;   // 1.5 s  long press -> reset display (never while running)
 static const int64_t ARM_TIMEOUT_US = 25000000; // 25 s: must outlast the app's 18 s force-start
 
