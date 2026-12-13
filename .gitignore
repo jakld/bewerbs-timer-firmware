@@ -1,3 +1,6 @@
 .pio
 
 .idea/
+
+# Own Wi-Fi passphrase
+include/secrets.h

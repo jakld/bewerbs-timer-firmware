@@ -4,6 +4,9 @@
 #include <AsyncTCP.h>
 #include <ArduinoJson.h>
 #include "esp_timer.h"
+#if __has_include("secrets.h")
+#include "secrets.h"            // optional, gitignored: own WIFI_AP_PASS
+#endif
 
 // ============================ Config ============================
 #define BUTTON_PIN 27
@@ -13,10 +16,15 @@
 static const char* AP_SSID = "BewerbsTimer";
 // WPA2-PSK. Must stay >= 8 chars: a shorter passphrase makes softAP() FAIL
 // (no AP at all) rather than silently fall back to an open network.
-static const char* AP_PASS = "bewerbstimer";
+// Public default (shown in the app's help text); override it in include/secrets.h.
+#ifndef WIFI_AP_PASS
+#define WIFI_AP_PASS "bewerbstimer"
+#endif
+static const char* AP_PASS = WIFI_AP_PASS;
+static_assert(sizeof(WIFI_AP_PASS) - 1 >= 8, "WIFI_AP_PASS needs at least 8 characters");
 
 // All time math is in microseconds. 1/100 s target = 10'000 us.
-static const int64_t DEBOUNCE_US  = 10000;     // 50 ms  contact debounce
+static const int64_t DEBOUNCE_US  = 10000;     // 10 ms  contact debounce
 static const int64_t LONGPRESS_US = 1500000;   // 1.5 s  long press -> reset display (never while running)
 static const int64_t ARM_TIMEOUT_US = 25000000; // 25 s: must outlast the app's 18 s force-start
 

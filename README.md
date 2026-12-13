@@ -33,8 +33,13 @@ long it is held; a long press there does not reset.
 Install PlatformIO, then run:
 
 ```bash
-pio run
+pio run              # build
+pio run -t upload    # flash
 ```
+
+**Wi-Fi:** the timer opens the access point `BewerbsTimer` with the default passphrase `bewerbstimer`. It is
+public, so set your own: copy `include/secrets.example.h` to `include/secrets.h` (gitignored) and change it. The
+app does not need to know it; you enter it in the phone's Wi-Fi settings.
 
 ## Structure
 
@@ -42,3 +47,7 @@ pio run
 - `include/` shared headers
 - `lib/` local libraries
 - `test/` test project files
+
+## License
+
+[GPL-3.0](LICENSE)
